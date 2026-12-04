@@ -93,3 +93,7 @@ Project-wide contracts (auth, permissions, multi-tenancy, UI kit) belong in the 
 
 Without a context pass, a ticket that already decided the feature, or a field that already
 implements part of it, tends to be found only after the design is approved.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
