@@ -34,7 +34,10 @@ target_dir="$(cd "$target_dir" && pwd)"
 if [ "$target_dir" = "$KIT_DIR" ]; then echo "Refusing to install the kit into itself." >&2; exit 1; fi
 
 destination_dir="$target_dir/.claude"
-mapfile -t kit_files < <(cd "$SOURCE_DIR" && find . -type f | sed 's|^\./||' | sort)
+kit_files=()
+while IFS= read -r kit_file; do
+  kit_files+=("$kit_file")
+done < <(cd "$SOURCE_DIR" && find . -type f | sed 's|^\./||' | sort)
 
 conflicting_files=()
 for kit_file in "${kit_files[@]}"; do
